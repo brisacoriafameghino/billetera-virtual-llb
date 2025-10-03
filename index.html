@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Billetera Virtual</title>
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Mi Billetera Virtual</h1>
+      <div class="header-right">
+        <div class="balance-container">
+          <span>Saldo actual</span>
+          <div id="balance" class="balance">$0.00</div>
+        </div>
+        <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab active" data-tab="dashboard">🏠 Dashboard</button>
+      <button class="tab" data-tab="deposit">💳 Depositar</button>
+      <button class="tab" data-tab="withdraw">💰 Retirar</button>
+      <button class="tab" data-tab="transfer">↔️ Transferir</button>
+      <button class="tab" data-tab="services">🔧 Servicios</button>
+      <button class="tab" data-tab="history">📊 Historial</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="dashboard" class="tab-content active">
+        <div class="cards-grid">
+          <div class="card card-deposit">
+            <div class="icon">💳</div>
+            <h3>Depositar</h3>
+            <p>Agregar fondos a tu cuenta</p>
+            <button class="btn" data-action="go-deposit">Depositar</button>
+          </div>
+          <div class="card card-withdraw">
+            <div class="icon">💰</div>
+            <h3>Retirar</h3>
+            <p>Retirar fondos de tu cuenta</p>
+            <button class="btn" data-action="go-withdraw">Retirar</button>
+          </div>
+          <div class="card card-transfer">
+            <div class="icon">↔️</div>
+            <h3>Transferir</h3>
+            <p>Enviar dinero a otros</p>
+            <button class="btn" data-action="go-transfer">Transferir</button>
+          </div>
+          <div class="card card-services">
+            <div class="icon">🔧</div>
+            <h3>Servicios</h3>
+            <p>Pagar servicios públicos</p>
+            <button class="btn" data-action="go-services">Pagar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="deposit" class="tab-content">
+        <h2>Depositar Fondos</h2>
+        <form id="deposit-form" class="form">
+          <label for="deposit-amount">Monto a depositar</label>
+          <input type="number" id="deposit-amount" min="0.01" step="0.01" placeholder="0.00" required />
+          <label for="deposit-method">Método de pago</label>
+          <select id="deposit-method" required>
+            <option value="tarjeta">Tarjeta de crédito</option>
+            <option value="transferencia">Transferencia bancaria</option>
+            <option value="mercadopago">Mercado Pago</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Depositar</button>
+        </form>
+      </section>
+
+      <section id="withdraw" class="tab-content">
+        <h2>Retirar Fondos</h2>
+        <form id="withdraw-form" class="form">
+          <label for="withdraw-amount">Monto a retirar</label>
+          <input type="number" id="withdraw-amount" min="0.01" step="0.01" placeholder="0.00" required />
+          <label for="withdraw-method">Método de retiro</label>
+          <select id="withdraw-method" required>
+            <option value="transferencia">Transferencia bancaria</option>
+            <option value="efectivo">Retiro en efectivo</option>
+            <option value="billetera">Otra billetera virtual</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Retirar</button>
+        </form>
+      </section>
+
+      <section id="transfer" class="tab-content">
+        <h2>Transferir Dinero</h2>
+        <form id="transfer-form" class="form">
+          <label for="transfer-recipient">Destinatario</label>
+          <input type="text" id="transfer-recipient" placeholder="Nombre o email del destinatario" required />
+          <label for="transfer-amount">Monto a transferir</label>
+          <input type="number" id="transfer-amount" min="0.01" step="0.01" placeholder="0.00" required />
+          <button type="submit" class="btn btn-primary">Transferir</button>
+        </form>
+      </section>
+
+      <section id="services" class="tab-content">
+        <h2>Pagar Servicios</h2>
+        <div class="services-grid">
+          <div class="service-card" data-service="Luz">
+            <div class="icon">⚡</div>
+            <span>Luz</span>
+            <div class="service-amount">$100.00</div>
+          </div>
+          <div class="service-card" data-service="Gas">
+            <div class="icon">🔥</div>
+            <span>Gas</span>
+            <div class="service-amount">$100.00</div>
+          </div>
+          <div class="service-card" data-service="Agua">
+            <div class="icon">💧</div>
+            <span>Agua</span>
+            <div class="service-amount">$100.00</div>
+          </div>
+          <div class="service-card" data-service="Internet">
+            <div class="icon">🌐</div>
+            <span>Internet</span>
+            <div class="service-amount">$100.00</div>
+          </div>
+          <div class="service-card" data-service="Teléfono">
+            <div class="icon">📞</div>
+            <span>Teléfono</span>
+            <div class="service-amount">$100.00</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" class="tab-content">
+        <h2>Historial de Transacciones</h2>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Descripción</th>
+              <th>Monto</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Mi Billetera Virtual. Todos los derechos reservados a LLB.</p>
+      <div class="footer-links">
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Ayuda</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
